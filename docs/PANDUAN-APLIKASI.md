@@ -448,7 +448,11 @@ Dibuka dengan mengklik namanya. Isinya:
     ditampilkan adalah **saran dari dokumentasi provider, bukan hasil verifikasi
     aplikasi ini**; kalau id-nya salah, yang memberi tahu adalah providernya
     saat generate pertama. Kolomnya tetap teks bebas karena suara hasil cloning
-    punya id sendiri.
+    punya id sendiri. **Eleven v4 (ElevenLabs) diutamakan:** kalau suaranya
+    diisi, itu yang dipakai membaca naskah, juga di atas suara klon MiniMax.
+    Influencer yang belum punya suara Eleven v4 tetap memakai MiniMax; untuk
+    kembali ke MiniMax, kosongkan kolomnya. Proyek UGC yang sudah memilih
+    model suara tidak ikut berubah.
   - **Klon suara MiniMax** — membuat suara baru dari rekaman sungguhan, untuk
     jalur **TTS**. Inilah yang dipakai wizard Video UGC, karena model avatar
     menerima *berkas audio*, bukan voice id.

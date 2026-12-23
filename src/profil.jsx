@@ -15,6 +15,7 @@
 // Halaman Influencers dan detailnya tetap ada untuk yang mau mengatur lebih
 // rinci; ini jalan pendeknya, bukan penggantinya.
 import React, { useEffect, useRef, useState } from "react";
+import { TTS_UTAMA } from "./routing.js";
 import { supa, callGenerate } from "./supa.js";
 import { useQuery, unwrap, Badge, downscaleToDataUri, fileToDataUri, mediaDuration } from "./views.jsx";
 import { Info, TIP_PENULIS_AI } from "./tips.jsx";
@@ -348,7 +349,8 @@ function KartuSuara({ saya, models, adaUgc, adaStoryboard, onDone }) {
           setErr(`Suara untuk video bicara tersimpan, tapi untuk video cerita gagal: ${e2.message}`);
         }
       }
-      setOk(`Suaramu tersimpan untuk ${hasil.join(" dan ")}. Dengarkan contohnya di bawah — kalau belum mirip, rekam ulang di tempat yang lebih sunyi.`);
+      setOk(`Suaramu tersimpan untuk ${hasil.join(" dan ")}. Dengarkan contohnya di bawah — kalau belum mirip, rekam ulang di tempat yang lebih sunyi.`
+        + (saya.voice?.[TTS_UTAMA] ? " Catatan: suara Eleven v4 di halaman influencer masih terisi dan dipakai lebih dulu untuk video bicara; kosongkan di sana kalau ingin memakai rekaman ini." : ""));
       onDone();
     } catch (e2) {
       setErr(`${e2.message} Kalau ini rekaman dari browser, coba unggah rekaman dari aplikasi perekam ponsel (format m4a/mp3).`);

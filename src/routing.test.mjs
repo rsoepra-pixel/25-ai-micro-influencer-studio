@@ -5,7 +5,7 @@
 // contoh yang dikarang agar lulus.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { nextTierUp, estimateFor, triesPerResult, byEffectivePrice, isDeadModel, modelHidup, hargaSatuan, modelCeritaBawaan, modelMaxSeconds } from "./routing.js";
+import { nextTierUp, estimateFor, triesPerResult, byEffectivePrice, isDeadModel, modelHidup, hargaSatuan, modelCeritaBawaan, modelMaxSeconds, modelTtsBawaan, TTS_UTAMA } from "./routing.js";
 
 const M = (o) => ({ attempts: 0, succeeded: 0, keeps_identity: false, ...o });
 
@@ -179,4 +179,30 @@ test("video cerita: batas yang dikutip = batas model bawaan, bukan terlonggar", 
   assert.equal(modelMaxSeconds(kling), 15);
   assert.equal(modelMaxSeconds({}), 15, "tanpa duration_values jatuh ke 15");
   assert.equal(modelCeritaBawaan([]), null);
+});
+
+// ---------- Suara bawaan (Eleven v4 diutamakan) ----------
+const MM = "fal-ai/minimax/speech-02-hd";
+const v4 = M({ id: "el4", model_key: TTS_UTAMA, label: "Eleven v4", task: "tts", est_price_usd: 0.08, unit: "per_1k_chars", voice_field: "voice" });
+
+test("Eleven v4 menang atas MiniMax yang lebih murah kalau dua-duanya punya suara", () => {
+  assert.equal(modelTtsBawaan([...katalog, v4], { [MM]: "Indonesian_CalmWoman", [TTS_UTAMA]: "Rachel" }).id, "el4");
+});
+
+test("influencer tanpa suara ElevenLabs tetap di MiniMax", () => {
+  assert.equal(modelTtsBawaan([...katalog, v4], { [MM]: "Indonesian_CalmWoman", [TTS_UTAMA]: " " }).id, "mm");
+  assert.equal(modelTtsBawaan([...katalog, v4], {}), null);
+});
+
+test("tanpa influencer tetap termurah", () => {
+  assert.equal(modelTtsBawaan([...katalog, v4], null).id, "mm");
+});
+
+test("sebelum migrasi 0063 dijalankan, suara v4 yang tersimpan tidak merusak pilihan", () => {
+  assert.equal(modelTtsBawaan(katalog, { [MM]: "x", [TTS_UTAMA]: "Rachel" }).id, "mm");
+});
+
+test("v4 yang belum pernah jadi mundur ke MiniMax", () => {
+  const mati = { ...v4, attempts: 2, succeeded: 0 };
+  assert.equal(modelTtsBawaan([...katalog, mati], { [MM]: "x", [TTS_UTAMA]: "Rachel" }).id, "mm");
 });

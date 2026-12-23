@@ -3958,12 +3958,14 @@ Deno.serve(async (req) => {
         // milik provider — lihat migration 0017.
         let voiceId = "";
         let influencerName = "";
+        let influencerLang = "";
         if (influencer_id) {
           const { data: inf } = await admin.from("influencers")
-            .select("identity_prompt, workspace_id, voice, name").eq("id", influencer_id).maybeSingle();
+            .select("identity_prompt, workspace_id, voice, name, language").eq("id", influencer_id).maybeSingle();
           if (inf?.workspace_id === ws) {
             identity = inf.identity_prompt || "";
             influencerName = inf.name || "";
+            influencerLang = inf.language || "";
             voiceId = String((inf.voice as Record<string, unknown>)?.[model.model_key] || "");
             const { data: refs } = await admin.from("character_assets")
               .select("url").eq("influencer_id", influencer_id).eq("kind", "reference")
@@ -4342,6 +4344,11 @@ Deno.serve(async (req) => {
         // maupun TikTok, jadi setiap gambar harus dipotong sebelum tayang, dan
         // yang paling sering terpotong adalah bagian atas kepala.
         mergeExtra(input, model.extra_input);
+        // Katalog menetapkan satu bahasa untuk semua workspace (Eleven v4: "id",
+        // migrasi 0063). Influencer berbahasa Inggris dikecualikan di sini;
+        // "mix" tetap "id" karena kalimatnya Indonesia dengan sisipan Inggris.
+        // Hanya kalau katalog memang mengirim field-nya — field asing = 422.
+        if (task === "tts" && input.language_code && influencerLang === "en") input.language_code = "en";
 
         // Berkas yang kita serahkan ke fal diperiksa dulu — lihat komentar di
         // atas unreachableAsset(). Hanya dijalankan kalau memang ada berkas

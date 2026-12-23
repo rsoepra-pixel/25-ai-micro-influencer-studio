@@ -112,6 +112,31 @@ export const byEffectivePrice = (a, b) =>
   (isDeadModel(a) - isDeadModel(b))
   || effectiveCost(a, a.est_price_usd) - effectiveCost(b, b.est_price_usd);
 
+// ---------- Suara (TTS): model bawaan ----------
+//
+// Eleven v4 diutamakan (keputusan pemilik, 23 Des 2026), walau lebih mahal
+// dari MiniMax. Tanpa aturan ini "termurah" selalu menang, jadi influencer yang
+// sengaja diberi suara ElevenLabs tetap dibacakan MiniMax kalau keduanya terisi.
+export const TTS_UTAMA = "elevenlabs/tts/eleven-v4";
+
+export const byTts = (a, b) =>
+  ((b.model_key === TTS_UTAMA) - (a.model_key === TTS_UTAMA))
+  || (Number(a.est_price_usd) || 0) - (Number(b.est_price_usd) || 0);
+
+// `voice` = influencers.voice, atau null kalau job tidak atas nama influencer.
+//
+// Dengan influencer: hanya model yang voice id-nya terisi, karena server
+// menolak sisanya. Yang belum punya suara ElevenLabs tetap di MiniMax.
+//
+// Tanpa influencer: tetap termurah. Tidak ada voice id yang ikut dikirim, jadi
+// Eleven v4 akan memakai suara bawaannya sendiri dan membayar lebih mahal untuk
+// suara yang tidak dipilih siapa pun.
+export function modelTtsBawaan(models, voice) {
+  const tts = (models || []).filter((m) => m.task === "tts");
+  if (!voice) return tts.sort((a, b) => (Number(a.est_price_usd) || 0) - (Number(b.est_price_usd) || 0))[0] || null;
+  return modelHidup(tts.filter((m) => String(voice[m.model_key] || "").trim()).sort(byTts))[0] || null;
+}
+
 // ---------- Video cerita (multi-shot): model bawaan dan batas detiknya ----------
 //
 // SATU aturan untuk wizard Buat Video DAN layar produksi Storyboard. Dulu

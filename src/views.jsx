@@ -3,7 +3,7 @@ import { LibraryPicker, LibraryCard, PromptFinder } from "./library.jsx";
 import { CustomersAdmin, SubscriptionCard } from "./customers.jsx";
 import { MembersCard } from "./members.jsx";
 import { supa, callGenerate, callSocial, callCalendar, callApp, callLinks, callMedia, STATUS_LABELS, TYPE_LABELS, usd } from "./supa.js";
-import { recordBadge, recordSentence, byEffectivePrice, estimateFor, nextTierUp } from "./routing.js";
+import { recordBadge, recordSentence, byEffectivePrice, estimateFor, nextTierUp, modelTtsBawaan, byTts, TTS_UTAMA } from "./routing.js";
 import { Info, TIP_PENULIS_AI, TIP_BERBAYAR } from "./tips.jsx";
 import { hargaLabel, biayaNaskahLabel } from "./harga.js";
 import { CatatAngka } from "./catat-angka.jsx";
@@ -1085,7 +1085,11 @@ export function Influencers({ ws, refresh, tick, mode }) {
 // Voice ID MiniMax (platform.minimax.io/docs/faq/system-voice-id); tiga di
 // antaranya (CalmWoman, ConfidentWoman, GentleGirl) sudah terbukti jalan
 // lewat fal pada 14 Okt 2026.
+//
+// Nama suara Eleven v4 disamakan dengan v3; yang disebut dokumentasi fal untuk
+// v4 baru "Rachel" (bawaannya). Voice id dari pustaka ElevenLabs juga diterima.
 const VOICE_SUGGESTIONS = {
+  [TTS_UTAMA]: ["Rachel", "Aria", "Sarah", "Laura", "Bill", "Charlie"],
   "fal-ai/minimax/speech-02-hd": [
     "Indonesian_GentleGirl", "Indonesian_CalmWoman", "Indonesian_ConfidentWoman",
     "Indonesian_SweetGirl", "Indonesian_CharmingGirl",
@@ -1097,7 +1101,7 @@ const VOICE_SUGGESTIONS = {
 };
 
 function VoiceCard({ inf, models, onSaved }) {
-  const ttsModels = (models || []).filter((m) => m.task === "tts" && m.voice_field);
+  const ttsModels = (models || []).filter((m) => m.task === "tts" && m.voice_field).sort(byTts);
   const [voice, setVoice] = useState(inf.voice || {});
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -1130,6 +1134,10 @@ function VoiceCard({ inf, models, onSaved }) {
         Tanpa ini semua influencer memakai suara default provider — 25 orang berbeda dengan satu suara
         yang sama, dan tidak ada error yang memberi tahu. Job TTS atas nama {inf.name} akan ditolak
         sampai suaranya dipilih.
+        {ttsModels.some((m) => m.model_key === TTS_UTAMA) && (
+          <> Kalau <b>Eleven v4</b> diisi, itu yang dipakai lebih dulu — termasuk di atas suara klon MiniMax.
+          Kosongkan untuk kembali ke MiniMax.</>
+        )}
       </p>
       {ttsModels.map((m) => (
         <div key={m.id} className="mb3">
@@ -1216,7 +1224,9 @@ function MiniMaxCloneCard({ inf, models, onSaved }) {
     try {
       const dataUri = await fileToDataUri(file);
       const r = await callGenerate({ action: "clone_voice_tts", influencer_id: inf.id, sample_data_uri: dataUri });
-      setMsg(`Suara ${r.influencer} tersimpan sebagai suara MiniMax. Wizard UGC akan memakainya.`);
+      setMsg(`Suara ${r.influencer} tersimpan sebagai suara MiniMax. ` + (inf.voice?.[TTS_UTAMA]
+        ? "Tapi suara Eleven v4 masih terisi dan dipakai lebih dulu — kosongkan di kartu Suara kalau ingin memakai klon ini."
+        : "Wizard UGC akan memakainya."));
       if (r.preview_url) setPreview(r.preview_url);
       onSaved?.();
     } catch (e2) { setErr(e2.message); }
@@ -1470,7 +1480,7 @@ export function InfluencerDetail({ id, ws, refresh, tick, mode }) {
           <KlingVoiceCard inf={inf} models={d.models} onSaved={() => { reload(); refresh(); }} />
           <div className="card p6 mb4" ref={genRef}>
             <div className="bold mb3">Generate untuk {inf.name}</div>
-            <GenerateForm models={d.models} influencerId={id} refresh={() => { reload(); refresh(); }}
+            <GenerateForm models={d.models} influencerId={id} voice={inf.voice} refresh={() => { reload(); refresh(); }}
               mode={mode} picked={picked} />
           </div>
           {d.assets.length > 0 && (
@@ -1508,7 +1518,7 @@ export function InfluencerDetail({ id, ws, refresh, tick, mode }) {
 }
 
 // ---------- GenerateForm ----------
-export function GenerateForm({ models, influencers, influencerId, refresh, mode, picked }) {
+export function GenerateForm({ models, influencers, influencerId, voice, refresh, mode, picked }) {
   const [task, setTask] = useState("image");
   const [prompt, setPrompt] = useState("");
   const [modelId, setModelId] = useState("");
@@ -1564,9 +1574,19 @@ export function GenerateForm({ models, influencers, influencerId, refresh, mode,
     }
   }
   const [refCount, setRefCount] = useState(0);
+  // Suara influencer aktif, untuk memilih model TTS yang benar-benar bisa dia
+  // pakai. Dulu selalu yang termurah, dan server menolaknya kalau influencer
+  // itu hanya punya suara di provider lain.
+  // Di halaman influencer suaranya datang dari prop, supaya suara yang baru
+  // disimpan di kartu sebelah langsung berlaku tanpa muat ulang.
+  const [voiceDb, setVoiceDb] = useState(null);
+  const infVoice = influencerId ? (voice || {}) : voiceDb;
   useEffect(() => {
+    setVoiceDb(null);
     if (!activeInfId) { setRefCount(0); return; }
     let alive = true;
+    supa.from("influencers").select("voice").eq("id", activeInfId).maybeSingle()
+      .then(({ data }) => { if (alive) setVoiceDb(data?.voice || {}); });
     supa.from("character_assets").select("id", { count: "exact", head: true })
       .eq("influencer_id", activeInfId).eq("kind", "reference")
       .then(({ count }) => { if (alive) setRefCount(count || 0); });
@@ -1588,12 +1608,16 @@ export function GenerateForm({ models, influencers, influencerId, refresh, mode,
   // query katalog hanya mengurutkan per task, jadi tanpa ini "model pertama"
   // bergantung urutan baris yang dikembalikan Postgres.
   const taskModels = models.filter((m) => m.task === task).sort(byPrice);
+  // Influencer tanpa suara sama sekali jatuh ke termurah; penolakan server
+  // yang menjelaskan suara mana yang harus diisi.
+  const ttsModel = modelTtsBawaan(models, infVoice) || modelTtsBawaan(models, null);
   // Hanya model image-edit yang benar-benar mengirim foto Identity Kit ke
   // provider; sisanya cuma menerima teks. Jadi kalau fotonya ada, model itu
   // yang dipilih duluan — user tetap bebas menggantinya.
   const editModel = taskModels.find((m) => m.keeps_identity);
   const selected = taskModels.find((m) => m.id === modelId)
     || (task === "image" && refCount > 0 && editModel)
+    || (task === "tts" && ttsModel)
     || taskModels[0];
   const modelKeepsFace = !!selected?.keeps_identity;
   const initModel = taskModels.find((m) => m.accepts_init_image);
@@ -1615,11 +1639,9 @@ export function GenerateForm({ models, influencers, influencerId, refresh, mode,
   if (selected?.unit === "per_second") est *= duration;
   if (selected?.unit === "per_1k_chars") est = (est * (text.length || 500)) / 1000;
 
-  // Talking head dari naskah: suaranya dibuat dulu lewat TTS termurah yang
-  // aktif, lalu hasilnya langsung dipakai untuk lipsync — tanpa user perlu
+  // Talking head dari naskah: suaranya dibuat dulu lewat `ttsModel` di
+  // atas, lalu hasilnya langsung dipakai untuk lipsync — tanpa user perlu
   // menyalin URL audio dari Drive.
-  const ttsModel = models.filter((m) => m.task === "tts")
-    .sort((a, b) => Number(a.est_price_usd) - Number(b.est_price_usd))[0];
   const chaining = task === "lipsync" && ttsText.trim().length > 0;
   if (chaining && ttsModel) {
     let ttsEst = Number(ttsModel.est_price_usd);
