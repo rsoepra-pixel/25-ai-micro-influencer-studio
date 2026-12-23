@@ -420,7 +420,7 @@
  {
   "slug": "profil-saya-yang-perlu-diketahui",
   "judul": "Profil saya — Yang perlu diketahui",
-  "isi": "**Yang perlu diketahui.** Di workspace yang punya lebih dari satu karakter,\nada pemilih \"profil yang diatur\" di atas; pilihannya disimpan di perangkat.\nSemua yang disimpan di sini **sama persis** dengan yang dibuat lewat halaman\nInfluencers — Profil saya hanya jalan pendeknya, dan **Pengaturan lengkap**\nmembawa ke halaman detail yang sama. Penerimaan rekaman browser (format webm\ndi Chrome/Android) oleh penyedia klon suara **belum diverifikasi**; kalau\nditolak, pesan penyedia ditampilkan dan tombol unggah berkas tetap ada.",
+  "isi": "**Yang perlu diketahui.** Di workspace yang punya lebih dari satu karakter,\nada pemilih \"profil yang diatur\" di atas; pilihannya disimpan di perangkat.\nSemua yang disimpan di sini **sama persis** dengan yang dibuat lewat halaman\nInfluencers — Profil saya hanya jalan pendeknya, dan **Pengaturan lengkap**\nmembawa ke halaman detail yang sama. Rekaman browser (webm di Chrome/Android)\n**ditolak** penyedia klon suara — terbukti 18 Nov 2026 — jadi sejak itu setiap\nrekaman, dan unggahan yang bukan mp3/wav/mp4/mov, diubah ke WAV mono di ponsel\nsebelum dikirim (`src/wav.js`). Kalau browser tidak bisa mengubahnya, berkas\nasli yang dikirim dan tombol unggah tetap ada.",
   "tags": [
    "panduan",
    "profil-saya"
@@ -460,12 +460,22 @@
  {
   "slug": "influencers-halaman-detail-satu-influencer",
   "judul": "Influencers — Halaman detail satu influencer",
-  "isi": "Dibuka dengan mengklik namanya. Isinya:\n\n- **Character Sheet** — ubah nama, handle, niche, status, bahasa, bio, dan\n  identity prompt. Ada juga **✨ Perbaiki deskripsi dengan AI** yang merapikan\n  deskripsi yang sudah ada, bukan menggantinya.\n- **Identity Kit** — foto acuan multi-angle. Foto inilah yang dikirim ke\n  provider saat memakai model penjaga wajah. Tanpa isi, model seperti Qwen-Image\n  Edit Plus tidak bisa dipakai.\n- **Suara (tiga kartu, dan bedanya penting):**\n  - **Voice** — menempelkan *voice id* buatan provider untuk TTS. Daftar yang\n    ditampilkan adalah **saran dari dokumentasi provider, bukan hasil verifikasi\n    aplikasi ini**; kalau id-nya salah, yang memberi tahu adalah providernya\n    saat generate pertama. Kolomnya tetap teks bebas karena suara hasil cloning\n    punya id sendiri.\n  - **Klon suara MiniMax** — membuat suara baru dari rekaman sungguhan, untuk\n    jalur **TTS**. Inilah yang dipakai wizard Video UGC, karena model avatar\n    menerima *berkas audio*, bukan voice id.\n  - **Klon suara Kling** — menghasilkan voice id yang **hanya dikenal endpoint\n    video Kling**, untuk video multi-shot Storyboard.\n- **Generate untuk [nama]** — formulir generate yang sama dengan di Production\n  Studio, influencernya sudah terkunci.\n- **Aset terbaru** — memilih satu foto di sini langsung mengisi task dan URL\n  gambar sumber di formulir generate di atasnya.",
+  "isi": "Dibuka dengan mengklik namanya. Isinya:\n\n- **Character Sheet** — ubah nama, handle, niche, status, bahasa, bio, dan\n  identity prompt. Ada juga **✨ Perbaiki deskripsi dengan AI** yang merapikan\n  deskripsi yang sudah ada, bukan menggantinya.\n\n- **Identity Kit** — foto acuan multi-angle. Foto inilah yang dikirim ke\n  provider saat memakai model penjaga wajah. Tanpa isi, model seperti Qwen-Image\n  Edit Plus tidak bisa dipakai.",
   "tags": [
    "panduan",
    "influencers"
   ],
   "urutan": 400
+ },
+ {
+  "slug": "influencers-halaman-detail-satu-influencer-suara-tiga-kartu",
+  "judul": "Influencers — Halaman detail satu influencer — Suara (tiga kartu, dan bedanya penting)",
+  "isi": "- **Suara (tiga kartu, dan bedanya penting):**\n  - **Voice** — menempelkan *voice id* buatan provider untuk TTS. Daftar yang\n    ditampilkan adalah **saran dari dokumentasi provider, bukan hasil verifikasi\n    aplikasi ini**; kalau id-nya salah, yang memberi tahu adalah providernya\n    saat generate pertama. Kolomnya tetap teks bebas karena suara hasil cloning\n    punya id sendiri. **Eleven v4 (ElevenLabs) diutamakan:** kalau suaranya\n    diisi, itu yang dipakai membaca naskah, juga di atas suara klon MiniMax.\n    Influencer yang belum punya suara Eleven v4 tetap memakai MiniMax; untuk\n    kembali ke MiniMax, kosongkan kolomnya. Proyek UGC yang sudah memilih\n    model suara tidak ikut berubah.\n  - **Klon suara MiniMax** — membuat suara baru dari rekaman sungguhan, untuk\n    jalur **TTS**. Inilah yang dipakai wizard Video UGC, karena model avatar\n    menerima *berkas audio*, bukan voice id.\n  - **Klon suara Kling** — menghasilkan voice id yang **hanya dikenal endpoint\n    video Kling**, untuk video multi-shot Storyboard.\n\n- **Generate untuk [nama]** — formulir generate yang sama dengan di Production\n  Studio, influencernya sudah terkunci.\n\n- **Aset terbaru** — memilih satu foto di sini langsung mengisi task dan URL\n  gambar sumber di formulir generate di atasnya.",
+  "tags": [
+   "panduan",
+   "influencers"
+  ],
+  "urutan": 410
  },
  {
   "slug": "influencers-halaman-detail-satu-influencer-yang-perlu",
@@ -475,7 +485,7 @@
    "panduan",
    "influencers"
   ],
-  "urutan": 410
+  "urutan": 420
  },
  {
   "slug": "product-kit",
@@ -485,7 +495,7 @@
    "panduan",
    "product-kit"
   ],
-  "urutan": 420
+  "urutan": 430
  },
  {
   "slug": "production-studio",
@@ -495,7 +505,7 @@
    "panduan",
    "production-studio"
   ],
-  "urutan": 430
+  "urutan": 440
  },
  {
   "slug": "production-studio-tab-1-generate",
@@ -505,7 +515,7 @@
    "panduan",
    "production-studio"
   ],
-  "urutan": 440
+  "urutan": 450
  },
  {
   "slug": "production-studio-tab-1-generate-pemilih-task-ini-sengaja",
@@ -515,7 +525,7 @@
    "panduan",
    "production-studio"
   ],
-  "urutan": 450
+  "urutan": 460
  },
  {
   "slug": "production-studio-tab-1-generate-pemilih-model",
@@ -525,7 +535,7 @@
    "panduan",
    "production-studio"
   ],
-  "urutan": 460
+  "urutan": 470
  },
  {
   "slug": "production-studio-tab-1-generate-untuk-konten-opsional",
@@ -535,7 +545,7 @@
    "panduan",
    "production-studio"
   ],
-  "urutan": 470
+  "urutan": 480
  },
  {
   "slug": "production-studio-tab-1-generate-peringatan-kecocokan-model",
@@ -545,7 +555,7 @@
    "panduan",
    "production-studio"
   ],
-  "urutan": 480
+  "urutan": 490
  },
  {
   "slug": "production-studio-tab-1-generate-pencari-prompt",
@@ -555,7 +565,7 @@
    "panduan",
    "production-studio"
   ],
-  "urutan": 490
+  "urutan": 500
  },
  {
   "slug": "production-studio-tab-1-generate-url-video-sumber-multi",
@@ -565,7 +575,7 @@
    "panduan",
    "production-studio"
   ],
-  "urutan": 500
+  "urutan": 510
  },
  {
   "slug": "production-studio-tab-2-character-sheet",
@@ -575,7 +585,7 @@
    "panduan",
    "production-studio"
   ],
-  "urutan": 510
+  "urutan": 520
  },
  {
   "slug": "production-studio-tab-3-riwayat-job",
@@ -585,7 +595,7 @@
    "panduan",
    "production-studio"
   ],
-  "urutan": 520
+  "urutan": 530
  },
  {
   "slug": "production-studio-tab-3-riwayat-job-model-bawaan-tidak",
@@ -595,7 +605,7 @@
    "panduan",
    "production-studio"
   ],
-  "urutan": 530
+  "urutan": 540
  },
  {
   "slug": "production-studio-tab-3-riwayat-job-yang-perlu-diketahui",
@@ -605,7 +615,7 @@
    "panduan",
    "production-studio"
   ],
-  "urutan": 540
+  "urutan": 550
  },
  {
   "slug": "storyboard",
@@ -615,7 +625,7 @@
    "panduan",
    "storyboard"
   ],
-  "urutan": 550
+  "urutan": 560
  },
  {
   "slug": "storyboard-gaya-gambar",
@@ -625,7 +635,7 @@
    "panduan",
    "storyboard"
   ],
-  "urutan": 560
+  "urutan": 570
  },
  {
   "slug": "storyboard-naskah",
@@ -635,7 +645,7 @@
    "panduan",
    "storyboard"
   ],
-  "urutan": 570
+  "urutan": 580
  },
  {
   "slug": "storyboard-produksi",
@@ -645,7 +655,7 @@
    "panduan",
    "storyboard"
   ],
-  "urutan": 580
+  "urutan": 590
  },
  {
   "slug": "storyboard-hasil",
@@ -655,7 +665,7 @@
    "panduan",
    "storyboard"
   ],
-  "urutan": 590
+  "urutan": 600
  },
  {
   "slug": "storyboard-kenapa-cuma-dua-gambar-bukan",
@@ -665,7 +675,7 @@
    "panduan",
    "storyboard"
   ],
-  "urutan": 600
+  "urutan": 610
  },
  {
   "slug": "storyboard-yang-perlu-diketahui",
@@ -675,7 +685,7 @@
    "panduan",
    "storyboard"
   ],
-  "urutan": 610
+  "urutan": 620
  },
  {
   "slug": "video-ugc",
@@ -685,7 +695,7 @@
    "panduan",
    "video-ugc"
   ],
-  "urutan": 620
+  "urutan": 630
  },
  {
   "slug": "video-ugc-latar-usulan-penulis-ai-selalu",
@@ -695,7 +705,7 @@
    "panduan",
    "video-ugc"
   ],
-  "urutan": 630
+  "urutan": 640
  },
  {
   "slug": "video-ugc-pratinjau-1a-1b-dibuat",
@@ -705,7 +715,7 @@
    "panduan",
    "video-ugc"
   ],
-  "urutan": 640
+  "urutan": 650
  },
  {
   "slug": "video-ugc-durasi-tidak-punya-kenop",
@@ -715,7 +725,7 @@
    "panduan",
    "video-ugc"
   ],
-  "urutan": 650
+  "urutan": 660
  },
  {
   "slug": "video-ugc-batas-30-detik-ditegakkan-server",
@@ -725,7 +735,7 @@
    "panduan",
    "video-ugc"
   ],
-  "urutan": 660
+  "urutan": 670
  },
  {
   "slug": "content-planner",
@@ -738,7 +748,7 @@
    "jadwal",
    "kalender"
   ],
-  "urutan": 670
+  "urutan": 680
  },
  {
   "slug": "content-planner-content-pillars",
@@ -751,7 +761,7 @@
    "jadwal",
    "kalender"
   ],
-  "urutan": 680
+  "urutan": 690
  },
  {
   "slug": "content-planner-rencanakan-konten",
@@ -764,7 +774,7 @@
    "jadwal",
    "kalender"
   ],
-  "urutan": 690
+  "urutan": 700
  },
  {
   "slug": "content-planner-rencanakan-sebulan-dengan-ai",
@@ -782,7 +792,7 @@
    "tanggal kosong",
    "tidak menimpa"
   ],
-  "urutan": 700
+  "urutan": 710
  },
  {
   "slug": "content-planner-rencanakan-sebulan-dengan-ai-hari-istirahat",
@@ -800,7 +810,7 @@
    "jangan diisi",
    "tanggal kosong"
   ],
-  "urutan": 710
+  "urutan": 720
  },
  {
   "slug": "content-planner-rencanakan-sebulan-dengan-ai-ritme-tujuan",
@@ -818,7 +828,7 @@
    "beli",
    "ritme"
   ],
-  "urutan": 720
+  "urutan": 730
  },
  {
   "slug": "content-planner-tulis-dengan-ai-per-ide",
@@ -831,7 +841,7 @@
    "jadwal",
    "kalender"
   ],
-  "urutan": 730
+  "urutan": 740
  },
  {
   "slug": "content-planner-dua-tampilan",
@@ -849,7 +859,7 @@
    "percaya",
    "beli"
   ],
-  "urutan": 740
+  "urutan": 750
  },
  {
   "slug": "content-planner-publish-ke-sosial",
@@ -862,7 +872,7 @@
    "jadwal",
    "kalender"
   ],
-  "urutan": 750
+  "urutan": 760
  },
  {
   "slug": "content-planner-riwayat-publish",
@@ -875,7 +885,7 @@
    "jadwal",
    "kalender"
   ],
-  "urutan": 760
+  "urutan": 770
  },
  {
   "slug": "laporan",
@@ -887,7 +897,7 @@
    "statistik",
    "performa"
   ],
-  "urutan": 770
+  "urutan": 780
  },
  {
   "slug": "laporan-empat-grafik",
@@ -899,7 +909,7 @@
    "statistik",
    "performa"
   ],
-  "urutan": 780
+  "urutan": 790
  },
  {
   "slug": "laporan-yang-perlu-diketahui",
@@ -911,7 +921,7 @@
    "statistik",
    "performa"
   ],
-  "urutan": 790
+  "urutan": 800
  },
  {
   "slug": "laporan-kartu-per-pilar-tujuan",
@@ -928,7 +938,7 @@
    "follower baru",
    "views"
   ],
-  "urutan": 800
+  "urutan": 810
  },
  {
   "slug": "laporan-mencatat-angka",
@@ -947,7 +957,7 @@
    "insight tiktok",
    "statistik instagram"
   ],
-  "urutan": 810
+  "urutan": 820
  },
  {
   "slug": "tasks",
@@ -957,7 +967,7 @@
    "panduan",
    "tasks"
   ],
-  "urutan": 820
+  "urutan": 830
  },
  {
   "slug": "drive",
@@ -974,7 +984,7 @@
    "video belum jadi",
    "lanjutkan video"
   ],
-  "urutan": 830
+  "urutan": 840
  },
  {
   "slug": "settings",
@@ -985,7 +995,7 @@
    "settings",
    "pengaturan"
   ],
-  "urutan": 840
+  "urutan": 850
  },
  {
   "slug": "settings-akun",
@@ -996,7 +1006,7 @@
    "settings",
    "pengaturan"
   ],
-  "urutan": 850
+  "urutan": 860
  },
  {
   "slug": "settings-tim-kursi",
@@ -1007,7 +1017,7 @@
    "settings",
    "pengaturan"
   ],
-  "urutan": 860
+  "urutan": 870
  },
  {
   "slug": "settings-provider-biaya-operator-dan-workspace-byo-key",
@@ -1018,7 +1028,7 @@
    "settings",
    "pengaturan"
   ],
-  "urutan": 870
+  "urutan": 880
  },
  {
   "slug": "settings-koneksi",
@@ -1029,7 +1039,7 @@
    "settings",
    "pengaturan"
   ],
-  "urutan": 880
+  "urutan": 890
  },
  {
   "slug": "settings-pustaka-prompt",
@@ -1040,7 +1050,7 @@
    "settings",
    "pengaturan"
   ],
-  "urutan": 890
+  "urutan": 900
  },
  {
   "slug": "settings-katalog-model-operator-platform-saja",
@@ -1051,7 +1061,7 @@
    "settings",
    "pengaturan"
   ],
-  "urutan": 900
+  "urutan": 910
  },
  {
   "slug": "settings-pelanggan-operator-platform-saja",
@@ -1062,7 +1072,7 @@
    "settings",
    "pengaturan"
   ],
-  "urutan": 910
+  "urutan": 920
  },
  {
   "slug": "settings-pelanggan-operator-platform-saja-link-akses",
@@ -1073,7 +1083,7 @@
    "settings",
    "pengaturan"
   ],
-  "urutan": 920
+  "urutan": 930
  },
  {
   "slug": "fitur-yang-muncul-di-banyak-halaman-menghapus-media",
@@ -1083,7 +1093,7 @@
    "panduan",
    "fitur-yang-muncul-di-banyak-halaman"
   ],
-  "urutan": 930
+  "urutan": 940
  },
  {
   "slug": "fitur-yang-muncul-di-banyak-halaman-naik-kelas-escalate",
@@ -1093,7 +1103,7 @@
    "panduan",
    "fitur-yang-muncul-di-banyak-halaman"
   ],
-  "urutan": 940
+  "urutan": 950
  },
  {
   "slug": "fitur-yang-muncul-di-banyak-halaman-jejak-job",
@@ -1103,7 +1113,7 @@
    "panduan",
    "fitur-yang-muncul-di-banyak-halaman"
   ],
-  "urutan": 950
+  "urutan": 960
  },
  {
   "slug": "fitur-yang-muncul-di-banyak-halaman-lewat-claude-mcp",
@@ -1113,7 +1123,7 @@
    "panduan",
    "fitur-yang-muncul-di-banyak-halaman"
   ],
-  "urutan": 960
+  "urutan": 970
  },
  {
   "slug": "fitur-yang-muncul-di-banyak-halaman-lewat-claude-mcp-cara",
@@ -1123,7 +1133,7 @@
    "panduan",
    "fitur-yang-muncul-di-banyak-halaman"
   ],
-  "urutan": 970
+  "urutan": 980
  },
  {
   "slug": "fitur-yang-muncul-di-banyak-halaman-lewat-claude-mcp-menulis",
@@ -1133,7 +1143,7 @@
    "panduan",
    "fitur-yang-muncul-di-banyak-halaman"
   ],
-  "urutan": 980
+  "urutan": 990
  },
  {
   "slug": "fitur-yang-muncul-di-banyak-halaman-lewat-claude-mcp-foto",
@@ -1143,7 +1153,7 @@
    "panduan",
    "fitur-yang-muncul-di-banyak-halaman"
   ],
-  "urutan": 990
+  "urutan": 1000
  },
  {
   "slug": "fitur-yang-muncul-di-banyak-halaman-lewat-claude-mcp-video",
@@ -1153,7 +1163,7 @@
    "panduan",
    "fitur-yang-muncul-di-banyak-halaman"
   ],
-  "urutan": 1000
+  "urutan": 1010
  },
  {
   "slug": "ringkasan-mana-yang-memakai-uang",
@@ -1163,7 +1173,7 @@
    "panduan",
    "ringkasan-mana-yang-memakai-uang"
   ],
-  "urutan": 1010
+  "urutan": 1020
  },
  {
   "slug": "ringkasan-mana-yang-memakai-uang-memakai-uang-provider-teks",
@@ -1173,7 +1183,7 @@
    "panduan",
    "ringkasan-mana-yang-memakai-uang"
   ],
-  "urutan": 1020
+  "urutan": 1030
  },
  {
   "slug": "ringkasan-mana-yang-memakai-uang-tidak-memakai-uang",
@@ -1183,7 +1193,7 @@
    "panduan",
    "ringkasan-mana-yang-memakai-uang"
   ],
-  "urutan": 1030
+  "urutan": 1040
  },
  {
   "slug": "ringkasan-mana-yang-memakai-uang-kasus-khusus-klon-suara",
@@ -1193,7 +1203,7 @@
    "panduan",
    "ringkasan-mana-yang-memakai-uang"
   ],
-  "urutan": 1040
+  "urutan": 1050
  },
  {
   "slug": "gagal-config",
@@ -1204,7 +1214,7 @@
    "error",
    "config"
   ],
-  "urutan": 1050
+  "urutan": 1060
  },
  {
   "slug": "gagal-policy",
@@ -1215,7 +1225,7 @@
    "error",
    "policy"
   ],
-  "urutan": 1060
+  "urutan": 1070
  },
  {
   "slug": "gagal-input",
@@ -1226,7 +1236,7 @@
    "error",
    "input"
   ],
-  "urutan": 1070
+  "urutan": 1080
  },
  {
   "slug": "gagal-provider",
@@ -1237,7 +1247,7 @@
    "error",
    "provider"
   ],
-  "urutan": 1080
+  "urutan": 1090
  },
  {
   "slug": "cara-mulai-tiga-langkah",
@@ -1250,7 +1260,7 @@
    "langkah",
    "pemula"
   ],
-  "urutan": 1090
+  "urutan": 1100
  },
  {
   "slug": "cara-mulai-tiga-langkah-isi-profil-saya",
@@ -1260,7 +1270,7 @@
    "mulai",
    "panduan"
   ],
-  "urutan": 1100
+  "urutan": 1110
  },
  {
   "slug": "cara-mulai-tiga-langkah-buat-video",
@@ -1270,7 +1280,7 @@
    "mulai",
    "panduan"
   ],
-  "urutan": 1110
+  "urutan": 1120
  },
  {
   "slug": "cara-mulai-tiga-langkah-tonton-bagikan",
@@ -1280,7 +1290,7 @@
    "mulai",
    "panduan"
   ],
-  "urutan": 1120
+  "urutan": 1130
  },
  {
   "slug": "cara-mulai-tiga-langkah-kapan-uang-keluar",
@@ -1290,7 +1300,7 @@
    "mulai",
    "panduan"
   ],
-  "urutan": 1130
+  "urutan": 1140
  },
  {
   "slug": "cara-mulai-tiga-langkah-siapkan-dulu",
@@ -1300,6 +1310,6 @@
    "mulai",
    "panduan"
   ],
-  "urutan": 1140
+  "urutan": 1150
  }
 ]

@@ -36,7 +36,7 @@ import { LibraryPicker } from "./library.jsx";
 import { useProducts, NewProduct } from "./products.jsx";
 import { waitForJob, GagalTerakhir } from "./storyboard.jsx";
 import { Info } from "./tips.jsx";
-import { modelHidup } from "./routing.js";
+import { modelHidup, byTts, modelTtsBawaan } from "./routing.js";
 import { TombolBagikan, salinCaption, namaBerkasDari } from "./bagikan.jsx";
 import { bacaGagal, catatGagal, hapusGagal } from "./gagal.js";
 
@@ -425,9 +425,9 @@ function plan({ project, inf, product, refCount, models }) {
   // Suara: TTS yang influencer ini punya voice id-nya. Tanpa voice id, server
   // menolak job TTS atas nama influencer — jadi lebih baik ketahuan di sini.
   const voice = (inf?.voice || {});
-  const ttsModels = all.filter((m) => m.task === "tts").sort(byPrice);
+  const ttsModels = all.filter((m) => m.task === "tts").sort(byTts);
   const ttsWithVoice = ttsModels.filter((m) => voice[m.model_key]);
-  const ttsModel = all.find((m) => m.id === project.tts_model_id && voice[m.model_key]) || ttsWithVoice[0] || null;
+  const ttsModel = all.find((m) => m.id === project.tts_model_id && voice[m.model_key]) || modelTtsBawaan(all, voice);
   // Avatar: termurah yang menerima prompt gaya; SadTalker (tanpa prompt, kaku)
   // tetap bisa dipilih manual untuk draft.
   const avatarModels = all.filter(isAvatarModel).sort(byPrice);
